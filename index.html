@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Golden Boombox</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com"></script>
+</head>
+<body>
+  <header class="hdr glass">
+    <div class="logo">📻 <span>Golden Boombox</span></div>
+    <div class="row">
+      <button class="btn s" id="libBtn">📂 Мои (<span id="cnt">0</span>)</button>
+      <button class="btn" id="accBtn">👤 Войти</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stg">
+    <div class="glow" id="glow"></div>
+    <div class="vinyl" id="vnl"><div class="vl" id="vl">TRACK</div></div>
+    <div class="box" id="box">
+      <svg viewBox="0 0 360 220" width="100%">
+        <path d="M88 55V24Q88 14 98 14h164q10 0 10 10v31" fill="none" stroke="#b88e28" stroke-width="14"/>
+        <path d="M88 55V24Q88 14 98 14h164q10 0 10 10v31" fill="none" stroke="#fceabb" stroke-width="5"/>
+        <rect x="18" y="48" width="324" height="158" rx="16" fill="url(#g)" stroke="#4a3510" stroke-width="4"/>
+        <rect x="30" y="58" width="300" height="36" rx="8" fill="#141210"/>
+        <g fill="#ebd07a"><circle cx="130" cy="70" r="4"/><circle cx="146" cy="70" r="4"/><circle cx="162" cy="70" r="4"/><circle cx="178" cy="70" r="4"/><circle cx="194" cy="70" r="4"/><circle cx="130" cy="83" r="4"/><circle cx="146" cy="83" r="4"/><circle cx="162" cy="83" r="4"/><circle cx="178" cy="83" r="4"/><circle cx="194" cy="83" r="4"/><circle cx="262" cy="70" r="6"/><circle cx="262" cy="84" r="6"/></g>
+        <circle cx="298" cy="76" r="14" fill="url(#g)" stroke="#6e5019" stroke-width="2.5"/>
+        <rect x="32" y="102" width="98" height="92" rx="6" fill="#cfa73c" stroke="#5c4214" stroke-width="2.5"/>
+        <g class="spk"><circle cx="81" cy="148" r="38" fill="#141210"/><circle cx="81" cy="148" r="26" fill="#26211b"/><circle cx="81" cy="148" r="10" fill="#d4af37"/><path d="M52 119l58 58M110 119l-58 58" stroke="#f5dc84" stroke-width="5.5" stroke-linecap="round"/></g>
+        <rect x="139" y="102" width="82" height="16" rx="4" fill="#141210" stroke="#75551b" stroke-width="2"/><rect x="139" y="124" width="82" height="48" rx="6" fill="#141210" stroke="#75551b" stroke-width="2"/><rect x="139" y="178" width="82" height="16" rx="4" fill="#141210" stroke="#75551b" stroke-width="2"/>
+        <rect x="230" y="102" width="98" height="92" rx="6" fill="#cfa73c" stroke="#5c4214" stroke-width="2.5"/>
+        <g class="spk"><circle cx="279" cy="148" r="38" fill="#141210"/><circle cx="279" cy="148" r="26" fill="#26211b"/><circle cx="279" cy="148" r="10" fill="#d4af37"/><path d="M250 119l58 58M308 119l-58 58" stroke="#f5dc84" stroke-width="5.5" stroke-linecap="round"/></g>
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff0b8"/><stop offset="50%" stop-color="#d9b043"/><stop offset="100%" stop-color="#8f6b1b"/></linearGradient></defs>
+      </svg>
+    </div>
+  </main>
+
+  <footer class="player glass">
+    <div class="p-top">
+      <div class="p-info"><span class="tag">GOLDEN EDITION</span><div id="st">Выбери трек с устройства</div></div>
+      <div class="row">
+        <label class="btn">🎵 Выбрать<input type="file" id="fIn" accept="audio/*" hidden></label>
+        <button class="btn s" id="svBtn" disabled>☁️ Сохранить</button>
+      </div>
+    </div>
+    <div class="p-bar">
+      <button class="play-btn" id="ppBtn" disabled>▶</button>
+      <input type="range" id="seek" value="0" min="0" max="100" disabled>
+      <button class="btn s" id="rpBtn" disabled>💿</button>
+    </div>
+  </footer>
+
+  <div class="drw glass" id="drw">
+    <div class="d-head"><b id="dTit">Мои треки</b><button class="btn s" id="clBtn">✕</button></div>
+    <div class="list" id="lst"></div>
+  </div>
+
+  <div class="mdl" id="mdl">
+    <div class="mc glass">
+      <b>Облачный аккаунт</b>
+      <p>Входи с любого устройства, чтобы слушать сохранённые треки</p>
+      <input class="inp" id="uInp" placeholder="Логин (например: kamil)">
+      <input class="inp" id="pInp" type="password" placeholder="Пароль">
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="lgnBtn">Войти</button>
+        <button class="btn s" id="outBtn" hidden>Выйти</button>
+        <button class="btn s" id="mCl">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="aud" crossorigin="anonymous" playsinline></audio>
+  <script src="app.js"></script>
+</body>
+</html>
