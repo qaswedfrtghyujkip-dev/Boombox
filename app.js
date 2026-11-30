@@ -1,5 +1,5 @@
-const SB_URL = 'ВСТАВЬ_СЮДА_URL';
-const SB_KEY = 'ВСТАВЬ_СЮДА_КЛЮЧ';
+const SB_URL = 'https://supabase.co';
+const SB_KEY = 'sb_publishable_Zc981eDcno8kdUF5mU_kkg_TNZAwH-_';
 const sb = (SB_URL.startsWith('http')) ? supabase.createClient(SB_URL, SB_KEY) : null;
 
 const $ = id => document.getElementById(id);
